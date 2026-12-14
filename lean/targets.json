@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "24d1559d9ea7cebf1d72bc53a4f1915745e60e09d87d6400460ab52870d42b64",
-      "source": {
-        "revision": "2f8c36a347c78cb4e020c1784260b16893976408",
-        "path": "README.md",
-        "sha256": "fb60ebe540d121163be75857fc35447d7484e035a94e6168378a12b410d07cf8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 120 (PDF p. 8), the second question after equation (30), referring to the maximizing sets in equation (29).",
-        "prior_credit": "Paul Erdős states the question and points out the case of one prime factor. Kenta Kitamura gives a later unconditional refutation through the eventual upper bound of two distinct prime factors for every element of every maximizing set."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, call a set $S\\subseteq\\{1,\\ldots,n\\}$ admissible if its distinct elements are pairwise coprime. Write $G(n)$ for the maximum of $\\sum_{a\\in S}a$ over admissible sets. Is it true that for every positive integer $r$ there is a threshold $n_0(r)$ such that for every $n>n_0(r)$, every admissible $S$ attaining $G(n)$ contains an integer $a$ with more than $r$ distinct prime factors?",
@@ -35,7 +23,43 @@
           "title": "最大总和的两两互素集合中是否必有多素因子的整数",
           "value": "形式化命题明确覆盖总和并列最大的每个集合，并固定不同素因子的计数方式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n 等于 n₀ 时不要求结论。1 的不同素因子数为零，素数幂的指数不增加计数。任意正 n 的最优集合必含 1，因为加入它可增加一且保持互素。若改用仅含大于 1 的成员的约定，加去 1 会保留所有最优集合的对应关系和素因子见证。",
+        "correspondence": {
+          "conclusion": "目标 P 肯定每个上述 S 含有 a，其不同素因子个数严格大于 r。否证 ¬P 是给出一个正整数 r，使任取门槛后仍有更大的 n 和某个最优 S，其中每个成员的不同素因子数都至多 r。",
+          "correspondence": "Lean 的 Finset.Icc 1 n、Nat.Coprime、Finset.sum 与 Nat.primeFactors 的基数分别实现区间、互素、元素和及不同素因子计数。对每个可容许 T 作弱不等式比较，保留全部并列最优的 S。双语原稿、同版管理题面及目标的条件和量词逐项一致。",
+          "definitions": "可容许集是区间 1 至 n 的有限子集且不同成员互素。权重是元素和。对可容许 S，所有可容许 T 的权重至多等于 S 的权重，等价于 S 达到 G(n)。",
+          "hypotheses": "r 是正整数。先为 r 选自然数门槛 n₀，再对严格大于 n₀ 的 n 考察每个可容许且最大权重的 S。门槛依赖 r，元素见证可依赖 S。",
+          "reviewer": "site-review-_D--Posy063oCCj9gtvGdxo6UkH5hF1jICYbCAN5GiM",
+          "scope": "只登记式（30）后第二问。求 G(n) 的相对简单算法、全由素数幂组成的最优集的最后上界，以及页末关于 H(n)−G(n) 的估计分别是独立范围。第 114 页定理 1 用的 F(n) 另有素因子须整除 n 的限制，且只构造具有指定计数的某些 n。",
+          "source_statement": "原问为 Paul Erdős 纪念文集印刷第 120 页（PDF 第 8 页）式（30）之后第二个问句。它用式（29）的最大总和来选取集合，问充分大区间的每个最优集合是否必含不同素因子数超过给定正整数的项。"
+        },
+        "dependencies": "题面目标静态使用 Mathlib 的有限集合、自然数互素及素因子定义。外部上界已在固定源码中以素数定理给出所需素数供给。本站准入和否证各须核对相应题仓 PR、固定提交及同一运行和尝试的必需 CI 和产物。",
+        "domains": "n、r、门槛和成员用自然数。1 ≤ r 与 n₀ < n 保证题面中的正整数范围。S、T 都是自然数的有限集合，成员限制在包含两端点的闭区间内。",
+        "evidence": {
+          "audit_sha256": "0cb7e972e54c385c5b5adbdcfbd12b050b1174585a2dbf429430332377d6fd40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "562c9e93be4be534f79e3b00227fff205c11c065f1d7b94f55f86869d4bee847"
+        },
+        "nonvacuity": "任意 n 的可容许集族包含空集且有限，故必有取得最大总和的集合。任意自然数门槛以后都能选 n。即使有多个最优集合，目标也对其中每一个提出要求。",
+        "preparer": "site-publication-2f8c36a347c78cb4e020c1784260b16893976408",
+        "reviewer": "site-review-_D--Posy063oCCj9gtvGdxo6UkH5hF1jICYbCAN5GiM",
+        "source_sha256": "fb60ebe540d121163be75857fc35447d7484e035a94e6168378a12b410d07cf8",
+        "target_digest": "24d1559d9ea7cebf1d72bc53a4f1915745e60e09d87d6400460ab52870d42b64"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 120 (PDF p. 8), the second question after equation (30), referring to the maximizing sets in equation (29).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős states the question and points out the case of one prime factor. Kenta Kitamura gives a later unconditional refutation through the eventual upper bound of two distinct prime factors for every element of every maximizing set.",
+        "revision": "2f8c36a347c78cb4e020c1784260b16893976408",
+        "sha256": "fb60ebe540d121163be75857fc35447d7484e035a94e6168378a12b410d07cf8"
+      },
+      "state": "ready",
+      "target_digest": "24d1559d9ea7cebf1d72bc53a4f1915745e60e09d87d6400460ab52870d42b64"
     }
   }
 }
