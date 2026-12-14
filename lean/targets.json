@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-055657-01CA-ManyDistinctPrimeFactorsInMaximumSumCoprimeSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "24d1559d9ea7cebf1d72bc53a4f1915745e60e09d87d6400460ab52870d42b64",
+      "source": {
+        "revision": "c63bd50057c5ad7a5c7017cec169624e504ab9a9",
+        "path": "README.md",
+        "sha256": "e8268359f861c3c40a8bf3bf3dadd63762f750b7f645e79a14c81b31db62a722",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 120 (PDF p. 8), the second question after equation (30), referring to the maximizing sets in equation (29).",
+        "prior_credit": "Paul Erdős states the question and points out the case of one prime factor. Kenta Kitamura gives a later unconditional refutation through the eventual upper bound of two distinct prime factors for every element of every maximizing set."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, call a set $S\\subseteq\\{1,\\ldots,n\\}$ admissible if its distinct elements are pairwise coprime. Write $G(n)$ for the maximum of $\\sum_{a\\in S}a$ over admissible sets. Is it true that for every positive integer $r$ there is a threshold $n_0(r)$ such that for every $n>n_0(r)$, every admissible $S$ attaining $G(n)$ contains an integer $a$ with more than $r$ distinct prime factors?",
+          "title": "Distinct prime factors in maximum-sum pairwise coprime sets",
+          "value": "The formal statement captures the requirement for every maximizing set, including ties, and specifies how distinct prime factors are counted."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，若集合 $S\\subseteq\\{1,\\ldots,n\\}$ 中任意两个不同的元素互素，就称 $S$ 为可容许集合。记 $G(n)$ 为所有可容许集合的元素总和 $\\sum_{a\\in S}a$ 的最大值。对每个正整数 $r$，是否存在门槛 $n_0(r)$，使得对每个 $n>n_0(r)$，每个达到 $G(n)$ 的可容许集合 $S$ 都含有一个拥有超过 $r$ 个不同素因子的整数 $a$？",
+          "title": "最大总和的两两互素集合中是否必有多素因子的整数",
+          "value": "形式化命题明确覆盖总和并列最大的每个集合，并固定不同素因子的计数方式。"
+        }
+      }
+    }
+  }
 }
