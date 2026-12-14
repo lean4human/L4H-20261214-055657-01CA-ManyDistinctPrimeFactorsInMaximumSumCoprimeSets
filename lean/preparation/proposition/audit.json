@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许 1 与 n 入集，排除 0。对 n≥1，加入缺失的 1 会保持互素并增加总和。即使采用从 2 起算的约定，最优集加去 1 后一一对应。",
+      "clause": "finite-interval",
+      "conclusion": "任一成员 a 同时满足 1 ≤ a 和 a ≤ n，正对应题面给出的有限区间。",
+      "definitions": "Finset Icc 以弱不等式约束上下端点，Finset 保证每个自然数至多入集一次。",
+      "dependencies": "此处依赖 Mathlib 的有限闭区间和子集定义，PDF 印刷第 120 页给出允许上端点的下标条件。",
+      "hypotheses": "正整数假设来自区间下端点及 n 大于自然数门槛。S 还须满足下一条互素条件。",
+      "nonvacuity": "空集对每个 n 都可容许，n≥1 时单元素集合 {1} 也是合法选择。",
+      "quantifiers": "对门槛之后的每个自然数 n 考察 S。子集条件约束 S 中的每个元素。",
+      "scope_and_credit": "区间取自 Erdős 印刷第 120 页式（29）前。同一闭区间也出现在 Kitamura 固定证明的 IsAdmissible 中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单元素集合的成对条件自动成立。1 与任何正整数互素，纳入 1 保持该条件。",
+      "clause": "pairwise-coprime",
+      "conclusion": "每对不同成员满足互素。对称性使 Lean 枚举两个次序与原文成对条件等价。",
+      "definitions": "Nat.Coprime 表示两数最大公因数为一，与原文对不同下标的最大公因数条件相符。",
+      "dependencies": "这条对应关系使用 Mathlib 的自然数互素定义，以及局部 admissible 中正整数闭区间条件。",
+      "hypotheses": "两个成员条件与不等条件共同限定受检查的数对，Finset 的无重复性使不同成员对应不同下标。",
+      "nonvacuity": "n≥3 时 {2,3} 符合条件。n≥4 时 {2,4} 虽在区间内，其不同成员仍因公因数二被排除。",
+      "quantifiers": "两个元素各自在同一个 S 中独立作全称量化，只有元素值不同时才适用互素要求。",
+      "scope_and_credit": "Erdős 将互素作为式（29）的可容许条件。Kitamura 的 IsAdmissible 逐字使用相同的成员与互素条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集权重为零，单元素集合的权重就是该元素，纳入 1 将原有权重增加一。",
+      "clause": "sum-weight",
+      "conclusion": "每个入集整数对权重贡献自身的数值，数学上得到题面与原文式（29）的元素总和。",
+      "definitions": "Finset.sum 将恒等函数所得的成员值相加，自然数作为加法的值域。",
+      "dependencies": "依赖 Mathlib 的 Finset.sum。Kitamura 的 setWeight 用同一有限和定义。",
+      "hypotheses": "S 参与最大化比较时须先可容许。求和本身适用于所有有限自然数集合。",
+      "nonvacuity": "对于 n≥3，集合 {2,3} 可容许且权重为五。其成员数二和素因子数均不干预权重。",
+      "quantifiers": "weight 对任意有限自然数集合 S 定义，求和遍历该集合的全部成员。",
+      "scope_and_credit": "Erdős 的目标函数来自式（29）。这里登记其最优集的素因子结构，求 G(n) 的算法另有原问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许取 T=S，此时为相等。若另一个 T 的权重严格大于 S，S 便不满足全部比较。",
+      "clause": "maximum-over-comparators",
+      "conclusion": "比较式中的弱不等式让 S 达到最大总和，且允许其他可容许集合取得相同总和。",
+      "definitions": "admissible 与 weight 在 S 和 T 上使用相同定义。对可容许的 S，这组不等式等价于其总和等于 G(n)。",
+      "dependencies": "此处由闭区间有限性和自然数和的全序保证最大值可达到。Kitamura 的 IsOptimal 将同样的两个条件写成合取。",
+      "hypotheses": "使用这组比较前，Lean 先要求 S 可容许。比较式也只有在 T 可容许的前提下才约束 T。",
+      "nonvacuity": "区间有限，所有子集也有限，且空集可容许。因此任意 n 都有一个取得最大总和的可容许集。",
+      "quantifiers": "T 在固定 n、S 后独立全称量化，比较范围正是同一 n 的所有可容许集合。",
+      "scope_and_credit": "式（29）提供最优化的定义。式（30）的渐近式和后续含 H(n) 的估计均独立于这一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于 n₀ 时目标不施加条件。r=0 若纳入会自动成立，因为 n≥2 时 {1,2} 权重为三，任何最优集都含大于一的项。",
+      "clause": "eventual-threshold",
+      "conclusion": "同一个 n₀ 对该 r 的全部较大 n 和全部最优集合有效，元素见证可以随集合改变。",
+      "definitions": "Lean 以自然数 n₀ 表示门槛。自然数的 n₀ < n 对应题面及原文印本的严格不等式。",
+      "dependencies": "Erdős 原问写 n>n₀(r)。Kitamura 的外部上界写 n≥N，取 n=max(n₀,N)+1 可同时使用两边的结论。",
+      "hypotheses": "仅在满足 1 ≤ r 与 n₀ < n 时要求其后结论，且后一个条件同时推出 n 为正。",
+      "nonvacuity": "每个自然数门槛之后都有更大的 n，例如 n₀+1，有限区间中又总有最优集。",
+      "quantifiers": "顺序是先任取正整数 r，再取可依赖 r 的门槛，然后量化门槛之后的全部 n。",
+      "scope_and_credit": "r 的一般量化源自原问及紧接着对 r=1 的说明。后续上界在 r=2 推翻完整全称命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若有多个最优集合，分属于其中的元素见证可以不同。否证只需找到一个失去见证的最优集合。",
+      "clause": "all-maximizers",
+      "conclusion": "原文措辞中的必有对应每个取得式（29）最大值的集合，因此总和并列最大的集合也受结论约束。",
+      "definitions": "S 是 Finset，连续的两个蕴含前提在逻辑上等价于同时要求其可容许和权重最优。",
+      "dependencies": "有限极值存在性用于从 Kitamura 的全体最优集上界提取一个具体反例集，无需计算其元素或 G(n)。",
+      "hypotheses": "两个前提分别要求 S 在区间内且两两互素，以及所有可容许比较集合的总和不超过 S。",
+      "nonvacuity": "对任意 n，从包括空集的有限可容许集合族中可以取总和最大的 S，全称范围始终有对象。",
+      "quantifiers": "在固定 r、n₀、n 后全称取 S，随后在该 S 内存在满足计数门槛的成员。",
+      "scope_and_credit": "Erdős 的原文用 must。外部源码另有对存在某个最优集的形式化，本题据其更强的全体最优集上界核对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 的素因子集合为空，素数的正整数次幂只有一个不同素因子。恰含 r 个不同素因子的成员不满足严格门槛。",
+      "clause": "distinct-factor-witness",
+      "conclusion": "r < card 是严格超过 r。对自然数，这等价于个数至少为 r+1，因而 r=2 对应至少三个。",
+      "definitions": "Nat.primeFactors 是素因子的有限集合，card 计算不同素数的个数，同一素数的指数不增加计数。",
+      "dependencies": "原论文印刷第 113 页定义不同素因子数，Mathlib primeFactors 的基数与 Kitamura 的 omega 同义。",
+      "hypotheses": "a 必须属于可容许且最优的 S，区间约束保证 a≥1。比较的右边是该 a 的不同素因子个数。",
+      "nonvacuity": "例如 12 的不同素因子是 2 和 3，计数为二。它满足计数上的 r=1 要求，计数上不足以见证 r=2。",
+      "quantifiers": "对每个符合前提的 S，在该 S 内存在至少一个 a，计数比较只约束这个见证。",
+      "scope_and_credit": "Kitamura 的固定定理给出所有充分大 n 的每个最优集合中各成员至多两个不同素因子，直接覆盖此存在结论的反面。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "562c9e93be4be534f79e3b00227fff205c11c065f1d7b94f55f86869d4bee847",
+  "repository": "lean4human/L4H-20261214-055657-01CA-ManyDistinctPrimeFactorsInMaximumSumCoprimeSets",
+  "reviewer_operation": "site-review-_D--Posy063oCCj9gtvGdxo6UkH5hF1jICYbCAN5GiM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读 Er84e 固定扫描件。印刷第 120 页式（30）后第二问原句为 “Is it true that for n>n₀(r) at least one of the a’s in (29) must have more than r prime factors (compare Theorem 1)?” 第 113 页说明计数针对不同素因子，第 120 页接着指出 r=1 的情形，式（29）给出可容许集的最大总和。该版未回答一般的 r，故原文登记和 form 均为 open-question，学科、来源、专题分别为 number-theory、research-paper、erdos-problems。印本首面标有 1983 年并注明 1983 年收稿，zbMATH 0593.10036 著录文集出版年为 1984 年。原文自引 1983 年 Nieuw Archief voor Wiskunde 第 81 页 623 题，目录亦并列 Er98。两份正文的对应段落尚无固定核读证据，当前结构子问据印刷第 120 页认定，origin.sourceYear 采用所引版本的出版年。管理回读 revision 3 的第二条引文保存了 prior-solution，准确定位 Kitamura 在 e5356c5579acdfbe488acf72514a19cc332da501 的 Erdos879.pnt_eventualOmegaAtMostTwo。定义展开后，存在 N 使每个 n≥N 的每个最优集合 S 中所有 a 的不同素因子数至多为二。若 P 成立，取 r=2 和 n=max(n₀(2),N)+1。由可容许集族有限且包含空集，取最优 S，P 在其中给出至少三个不同素因子的 a，与外部上界矛盾。外部文件另给存在式读法的否证，同一全体上界足以否证本站的全称读法。该结论覆盖本条结构问，第一问的渐近下界、求值算法和素数幂末个 n 各有独立验收范围。固定解答仓和内嵌的 PrimeNumberTheoremAnd 来源均查到 Apache-2.0。来源准入审核采用固定源码的陈述及桥接论证。本站正式准入与否证回执均待核验。",
+  "source_digest": "fb60ebe540d121163be75857fc35447d7484e035a94e6168378a12b410d07cf8",
+  "target_id": "proposition"
+}
